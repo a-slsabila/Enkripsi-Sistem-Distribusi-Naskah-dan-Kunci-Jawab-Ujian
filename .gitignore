@@ -1,0 +1,35 @@
+# ==========================================
+# KID - Kelompok 5
+# File yang tidak boleh diunggah ke GitHub
+# ==========================================
+
+# Kunci privat Ed25519
+kunci_privat.pem
+**/kunci_privat.pem
+
+# Kunci simetris dan kredensial rahasia
+*.key
+.env
+secrets.py
+kunci_aes*
+aes_key*
+
+# File terenkripsi
+*.enc
+*.paket
+*.gpg
+*.pgp
+
+# Folder hasil simulasi serangan
+uas_kid/serangan/
+
+# Cache Python
+__pycache__/
+*.pyc
+
+# File sementara
+*.tmp
+.ipynb_checkpoints/
+
+# Arsip hasil pembuatan paket
+KID_GitHub_Ready.zip
