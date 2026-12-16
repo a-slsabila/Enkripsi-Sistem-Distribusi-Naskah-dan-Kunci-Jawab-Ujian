@@ -1,0 +1,117 @@
+KUNCI JAWABAN DAN RUBRIK PENILAIAN
+UJIAN AKHIR SEMESTER (UAS)
+KEAMANAN DAN INTEGRITAS DATA
+
+Universitas: Universitas Negeri Surabaya
+Program Studi: S-1 Sains Data
+Mata Kuliah: Keamanan dan Integritas Data
+Kode Mata Kuliah: KID001
+Semester: Gasal 2026/2027
+Jumlah Soal: 5 Soal
+Total Nilai: 100 Poin
+
+
+A. KUNCI JAWABAN
+
+Soal 1 — Konsep Keamanan Informasi (15 Poin)
+Jawaban:
+Tiga aspek utama keamanan informasi adalah:
+1. Confidentiality (Kerahasiaan)
+   Merupakan prinsip yang memastikan informasi hanya dapat diakses oleh pihak yang memiliki hak atau wewenang.
+   Contoh: Naskah soal dan kunci jawaban ujian dienkripsi menggunakan AES-GCM sehingga tidak dapat dibaca oleh pihak yang tidak memiliki kunci dekripsi.
+2. Integrity (Integritas)
+   Merupakan prinsip yang memastikan data tetap utuh dan tidak mengalami perubahan tanpa izin.
+   Contoh: Sistem menggunakan SHA-256 untuk menghasilkan nilai hash dokumen. Apabila isi dokumen berubah, nilai hash yang dihasilkan akan berbeda.
+3. Authentication (Autentikasi)
+   Merupakan proses untuk memastikan identitas pihak yang berkomunikasi atau mengirimkan informasi.
+   Contoh: Panitia menggunakan public key dosen untuk memverifikasi tanda tangan digital Ed25519 sehingga dapat memeriksa apakah dokumen ditandatangani menggunakan private key yang sesuai.
+
+Soal 2 — Enkripsi AES-GCM (20 Poin)
+Jawaban:
+a. Dokumen perlu dienkripsi untuk menjaga kerahasiaan informasi agar pihak yang tidak memiliki kunci rahasia tidak dapat membaca isi naskah soal dan kunci jawaban.
+b. AES-GCM merupakan algoritma enkripsi simetris yang menggunakan satu kunci rahasia untuk proses enkripsi dan dekripsi.
+   Cara kerjanya:
+   - Pengirim menyiapkan dokumen dan kunci rahasia AES.
+   - Dokumen dienkripsi menggunakan AES-GCM dengan nonce yang unik.
+   - Sistem menghasilkan ciphertext dan authentication tag.
+   - Penerima menggunakan kunci yang sama untuk melakukan dekripsi dan memeriksa keaslian data terenkripsi.
+c. Jika seseorang mengubah sebagian ciphertext tanpa memiliki kunci yang benar, pemeriksaan autentikasi AES-GCM akan gagal. Akibatnya, proses dekripsi ditolak dan biasanya menghasilkan kesalahan InvalidTag.
+
+Soal 3 — Hash SHA-256 (20 Poin)
+Jawaban:
+a. SHA-256 berfungsi menghasilkan nilai hash atau sidik jari digital dari suatu dokumen. Nilai tersebut digunakan untuk memeriksa apakah dokumen mengalami perubahan.
+b. SHA-256 memiliki sifat avalanche effect, yaitu perubahan kecil pada data dapat menghasilkan perubahan besar pada nilai hash. Oleh karena itu, perubahan satu karakter saja akan menghasilkan nilai hash yang berbeda dengan probabilitas sangat tinggi.
+c. Tidak. SHA-256 saja tidak cukup untuk membuktikan identitas pengirim karena algoritma ini tidak menggunakan kunci rahasia. Siapa pun dapat menghitung hash dari dokumen yang dimilikinya. Untuk membuktikan autentikasi pengirim diperlukan tanda tangan digital seperti Ed25519.
+
+Soal 4 — Tanda Tangan Digital Ed25519 (20 Poin)
+Jawaban:
+a. Ed25519 menggunakan pasangan kunci asimetris, yaitu private key dan public key.
+   - Private key merupakan kunci rahasia yang digunakan untuk membuat tanda tangan digital.
+   - Public key merupakan kunci yang dapat dibagikan kepada pihak lain untuk memverifikasi tanda tangan digital.
+b. Private key digunakan untuk membuat tanda tangan digital, sedangkan public key digunakan untuk memverifikasi tanda tangan tersebut.
+c. Jika dokumen berubah setelah ditandatangani, proses verifikasi tanda tangan digital akan gagal karena data yang diperiksa tidak lagi sesuai dengan data yang ditandatangani sebelumnya.
+
+Soal 5 — Analisis Keamanan Sistem Distribusi Dokumen (25 Poin)
+Jawaban:
+a. Pemeriksaan hash saja tidak cukup karena SHA-256 tidak menggunakan kunci rahasia. Penyerang dapat mengubah dokumen kemudian menghitung ulang nilai hash berdasarkan dokumen yang sudah dimodifikasi. Dengan demikian, hash baru dapat sesuai dengan dokumen hasil perubahan tersebut.
+b. Ed25519 membantu mendeteksi perubahan karena tanda tangan digital dibuat menggunakan private key pengirim. Walaupun penyerang dapat menghitung ulang hash, penyerang tidak dapat membuat tanda tangan baru yang valid tanpa memiliki private key asli. Oleh karena itu, verifikasi menggunakan public key pengirim akan gagal jika dokumen atau hash yang ditandatangani berubah.
+c. Kombinasi ketiga algoritma memberikan perlindungan yang saling melengkapi:
+   - AES-GCM: menjaga kerahasiaan dokumen serta mendeteksi perubahan pada ciphertext melalui autentikasi.
+   - SHA-256: menghasilkan sidik jari digital untuk memeriksa perubahan isi dokumen.
+   - Ed25519: memastikan tanda tangan digital sesuai dengan data yang ditandatangani dan pasangan kunci publik pengirim.
+   Dengan kombinasi tersebut, sistem dapat melindungi dokumen dari pembacaan pihak tidak berwenang, mendeteksi perubahan, dan memverifikasi keaslian tanda tangan pengirim.
+
+
+B. RUBRIK PENILAIAN
+
+Soal 1 — Konsep Keamanan Informasi (15 Poin)
+- Menjelaskan confidentiality dengan benar (4 poin)
+- Menjelaskan integrity dengan benar (4 poin)
+- Menjelaskan authentication dengan benar (4 poin)
+- Memberikan contoh penerapan yang sesuai (3 poin)
+Total: 15 poin
+
+Soal 2 — Enkripsi AES-GCM (20 Poin)
+- Menjelaskan alasan perlunya enkripsi (5 poin)
+- Menjelaskan AES-GCM sebagai algoritma simetris (5 poin)
+- Menjelaskan proses enkripsi dan dekripsi (5 poin)
+- Menjelaskan kegagalan autentikasi ketika ciphertext diubah (5 poin)
+Total: 20 poin
+
+Soal 3 — Hash SHA-256 (20 Poin)
+- Menjelaskan fungsi hash untuk integritas (6 poin)
+- Menjelaskan avalanche effect (6 poin)
+- Menjelaskan keterbatasan hash dalam membuktikan identitas pengirim (8 poin)
+Total: 20 poin
+
+Soal 4 — Tanda Tangan Digital Ed25519 (20 Poin)
+- Menjelaskan fungsi private key dan public key (6 poin)
+- Menentukan kunci untuk signing dan verification (6 poin)
+- Menjelaskan akibat perubahan dokumen terhadap verifikasi (8 poin)
+Total: 20 poin
+
+Soal 5 — Analisis Keamanan Sistem (25 Poin)
+- Menjelaskan kelemahan pemeriksaan hash saja (8 poin)
+- Menjelaskan peran Ed25519 dalam mendeteksi pemalsuan (8 poin)
+- Menjelaskan integrasi AES-GCM, SHA-256, dan Ed25519 (9 poin)
+Total: 25 poin
+
+
+C. PEDOMAN PEMBERIAN NILAI
+
+1. Jawaban yang benar, lengkap, dan sesuai konsep mendapatkan nilai penuh.
+2. Jawaban yang benar tetapi kurang lengkap mendapatkan nilai sebagian.
+3. Jawaban yang hanya menyebutkan istilah tanpa penjelasan mendapatkan nilai terbatas.
+4. Jawaban yang tidak sesuai dengan pertanyaan mendapatkan nilai 0.
+5. Penilaian dilakukan berdasarkan ketepatan konsep, kelengkapan penjelasan, dan kesesuaian contoh.
+
+
+REKAPITULASI BOBOT NILAI
+- Soal 1: 15 poin
+- Soal 2: 20 poin
+- Soal 3: 20 poin
+- Soal 4: 20 poin
+- Soal 5: 25 poin
+TOTAL: 100 poin
+
+Dokumen ini merupakan contoh kunci jawaban dan rubrik penilaian fiktif untuk keperluan simulasi Proyek UAS Keamanan dan Integritas Data.
